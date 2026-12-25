@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdelkader</title>
+<style>
+body{font-family:Arial;background:#111;color:white;text-align:center;margin:0;padding:20px 10px}
+.card{background:#222;max-width:360px;margin:auto;padding:20px;border-radius:25px;text-align:left}
+input{width:100%;padding:14px;margin:8px 0 15px;background:#111;border:2px solid #444;border-radius:12px;color:white;font-size:16px;box-sizing:border-box}
+button{padding:13px 15px;border:none;border-radius:12px;background:white;color:black;font-size:15px;cursor:pointer;margin:3px}
+.back{background:#333;color:white}.home{background:red;color:white}
+.next{background:gold;color:black;width:100%;margin-top:15px;font-size:18px}
+.searchBtn{background:#00ff88;color:black;width:100%;margin-top:5px}
+.eye{background:#333;color:white;padding:8px 12px;font-size:13px}
+.page{display:none;max-width:360px;margin:auto}
+.empty{background:#222;border:2px dashed #555;padding:40px 20px;border-radius:20px;color:#999;margin:20px 0;font-size:18px}
+.top{max-width:360px;margin:auto;text-align:left}
+.profile{background:linear-gradient(135deg,#ff2e63,#ff9a00);padding:25px;border-radius:25px;text-align:center;margin:20px 0}
+.avatar{font-size:80px;background:white;border-radius:50%;width:110px;height:110px;line-height:110px;margin:auto}
+.field{background:#222;padding:15px;border-radius:15px;margin:10px 0;text-align:left}.field b{color:gold}
+.save{background:#00ff88;color:black;width:100%;margin-top:10px}
+.fbBtn{background:#1877F2;color:white;width:100%;padding:15px;font-size:18px;margin-top:10px}
+.camBtn{background:red;color:white;width:100%;padding:15px;font-size:18px;margin-top:10px}
+.switchBtn{background:#00ccff;color:black;width:100%;padding:15px;font-size:18px;margin-top:10px}
+.recBtn{background:#ff2e63;color:white;width:100%;padding:15px;font-size:18px;margin-top:10px}
+.qrBtn{background:purple;color:white;width:100%;padding:15px;font-size:18px;margin-top:10px}
+.post{background:#222;padding:15px;border-radius:20px;margin:15px 0;text-align:left}
+.post img,.post video,#previewImg,#previewVideo{width:100%;border-radius:15px;margin-top:10px}
+.confetti{position:fixed;top:-20px;width:10px;height:20px;z-index:999;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+a{color:#00ccff;word-break:break-all}
+</style>
+</head>
+<body>
+
+<div id="login" class="page" style="display:block">
+<h1>Welcome 👋</h1>
+<div class="card"><h3>⬜ Log in</h3>
+<label>Email</label><input value="mina@example.com">
+<label>Password</label><input id="pass" type="password" placeholder="dood123">
+<button class="eye" onclick="let p=document.getElementById('pass');p.type=p.type=='password'?'text':'password'">👁️ شوف كلمة السر</button>
+<p id="msg"></p><button style="width:100%" onclick="doLogin()">Log in</button></div>
+<button class="fbBtn" onclick="shareFB()">📘 انشر موقعي في فايسبوك</button>
+</div>
+
+<div id="p1" class="page">
+<div class="top"><button class="home" onclick="goLogin()">🏠 Login</button><button class="back" onclick="goBack(1)">⬅️ رجوع</button></div>
+<h1>صفحة 1 📄 معلوماتي</h1>
+<input id="s1" placeholder="🔍 اكتب رقم 1-10" type="number" onkeydown="if(event.key=='Enter')jump(1)"><button class="searchBtn" onclick="jump(1)">روح 🚀</button><p id="err1"></p>
+<div class="profile"><div class="avatar">🐹</div><h2 id="showName">Abdelkader ⚡</h2><p id="showCity">Oran, DZ 📍</p></div>
+<div class="card">
+<label>الاسم / اللقب</label><input id="myName" placeholder="مثلا: Abdelkader">
+<label>المدينة</label><input id="myCity" placeholder="مثلا: Oran">
+<label>الهواية</label><input id="myHobby" placeholder="مثلا: البرمجة 💻">
+<label>الفيلم المفضل</label><input id="myFilm" placeholder="مثلا: Doodflix 🎬">
+<label>حلمي</label><input id="myDream" placeholder="مثلا: نولي مبرمج كبير!">
+<button class="save" onclick="saveInfo()">💾 احفظ معلوماتي</button><p id="saved"></p></div>
+<div class="field">🎯 <b>هوايتي:</b> <span id="showHobby">-</span></div>
+<div class="field">🎬 <b>فيلمي المفضل:</b> <span id="showFilm">-</span></div>
+<div class="field">💭 <b>حلمي:</b> <span id="showDream">-</span></div>
+<button class="fbBtn" onclick="shareFB()">📘 انشر في فايسبوك</button>
+<button class="next" onclick="showPage(2)">التالي ➡️ صفحة 2 📸</button>
+</div>
+
+<div id="p2" class="page">
+<div class="top"><button class="home" onclick="goLogin()">🏠 Login</button><button class="back" onclick="goBack(2)">⬅️ رجوع</button></div>
+<h1>صفحة 2 📸🎥 الكاميرا</h1>
+<input id="s2" placeholder="🔍 اكتب رقم 1-10" type="number" onkeydown="if(event.key=='Enter')jump(2)"><button class="searchBtn" onclick="jump(2)">روح 🚀</button><p id="err2"></p>
+
+<p>كليكي زر، راح تفتح كاميرا الهاتف الحقيقية 👇</p>
+<img id="previewImg" style="display:none">
+<video id="previewVideo" controls playsinline style="display:none"></video>
+<p id="camMsg"></p>
+
+<input id="camFront" type="file" accept="image/*" capture="user" style="display:none" onchange="showFile(this)">
+<input id="camBack" type="file" accept="image/*" capture="environment" style="display:none" onchange="showFile(this)">
+<input id="vidFront" type="file" accept="video/*" capture="user" style="display:none" onchange="showFile(this)">
+<input id="vidBack" type="file" accept="video/*" capture="environment" style="display:none" onchange="showFile(this)">
+
+<button class="camBtn" onclick="document.getElementById('camFront').click()">🤳 صور بالأمامية</button>
+<button class="switchBtn" onclick="document.getElementById('camBack').click()">📸 صور بالخلفية</button>
+<button class="recBtn" onclick="document.getElementById('vidFront').click()">🎥 فيديو بالأمامية</button>
+<button class="recBtn" style="background:purple" onclick="document.getElementById('vidBack').click()">🎥 فيديو بالخلفية</button>
+<button class="qrBtn" onclick="alert('صور الـ QR بالخلفية، منبعد شوف التصويرة! للقراءة الحقيقية لازم Chrome + Netlify')">📷 صور كود بار QR</button>
+<button class="fbBtn" onclick="shareFB()">📘 انشر في فايسبوك</button>
+<button class="next" onclick="showPage(3)">التالي ➡️ صفحة 3 📤</button>
+</div>
+
+<div id="p3" class="page">
+<div class="top"><button class="home" onclick="goLogin()">🏠 Login</button><button class="back" onclick="goBack(3)">⬅️ رجوع</button></div>
+<h1>صفحة 3 📤 نشر</h1>
+<input id="s3" placeholder="🔍 اكتب رقم 1-10" type="number" onkeydown="if(event.key=='Enter')jump(3)"><button class="searchBtn" onclick="jump(3)">روح 🚀</button><p id="err3"></p>
+<div class="card">
+<label>واش راك حاب تنشر؟</label><input id="postText" placeholder="مثلا: هاذي تصويرتي! 🐹">
+<label>اختار صورة / فيديو / ملف</label><input id="fileInput" type="file" accept="image/*,video/*,*/*">
+<button class="save" onclick="publish()">📤 انشر دركا!</button><p id="pubMsg"></p></div>
+<h2>منشوراتي 👇</h2><div id="feed"><p style="color:#999">مازال ما نشرت والو...</p></div>
+<button class="fbBtn" onclick="shareFB()">📘 انشر في فايسبوك</button>
+<button class="next" onclick="showPage(4)">التالي ➡️ صفحة 4</button>
+</div>
+
+<div id="p4" class="page"><div class="top"><button class="home" onclick="goLogin()">🏠 Login</button><button class="back" onclick="goBack(4)">⬅️ رجوع</button></div><h1>صفحة 4 📄</h1><input id="s4" placeholder="🔍 اكتب رقم 1-10" type="number" onkeydown="if(event.key=='Enter')jump(4)"><button class="searchBtn" onclick="jump(4)">روح 🚀</button><p id="err4"></p><div class="empty">صفحة 4 فارغة ✏️</div><button class="next" onclick="showPage(5)">التالي ➡️ صفحة 5</button></div>
+<div id="p5" class="page"><div class="top"><button class="home" onclick="goLogin()">🏠 Login</button><button class="back" onclick="goBack(5)">⬅️ رجوع</button></div><h1>صفحة 5 📄</h1><input id="s5" placeholder="🔍 اكتب رقم 1-10" type="number" onkeydown="if(event.key=='Enter')jump(5)"><button class="searchBtn" onclick="jump(5)">روح 🚀</button><p id="err5"></p><div class="empty">صفحة 5 فارغة ✏️</div><button class="next" onclick="showPage(6)">التالي ➡️ صفحة 6</button></div>
+<div id="p6" class="page"><div class="top"><button class="home" onclick="goLogin()">🏠 Login</button><button class="back" onclick="goBack(6)">⬅️ رجوع</button></div><h1>صفحة 6 📄</h1><input id="s6" placeholder="🔍 اكتب رقم 1-10" type="number" onkeydown="if(event.key=='Enter')jump(6)"><button class="searchBtn" onclick="jump(6)">روح 🚀</button><p id="err6"></p><div class="empty">صفحة 6 فارغة ✏️</div><button class="next" onclick="showPage(7)">التالي ➡️ صفحة 7</button></div>
+<div id="p7" class="page"><div class="top"><button class="home" onclick="goLogin()">🏠 Login</button><button class="back" onclick="goBack(7)">⬅️ رجوع</button></div><h1>صفحة 7 📄</h1><input id="s7" placeholder="🔍 اكتب رقم 1-10" type="number" onkeydown="if(event.key=='Enter')jump(7)"><button class="searchBtn" onclick="jump(7)">روح 🚀</button><p id="err7"></p><div class="empty">صفحة 7 فارغة ✏️</div><button class="next" onclick="showPage(8)">التالي ➡️ صفحة 8</button></div>
+<div id="p8" class="page"><div class="top"><button class="home" onclick="goLogin()">🏠 Login</button><button class="back" onclick="goBack(8)">⬅️ رجوع</button></div><h1>صفحة 8 📄</h1><input id="s8" placeholder="🔍 اكتب رقم 1-10" type="number" onkeydown="if(event.key=='Enter')jump(8)"><button class="searchBtn" onclick="jump(8)">روح 🚀</button><p id="err8"></p><div class="empty">صفحة 8 فارغة ✏️</div><button class="next" onclick="showPage(9)">التالي ➡️ صفحة 9</button></div>
+<div id="p9" class="page"><div class="top"><button class="home" onclick="goLogin()">🏠 Login</button><button class="back" onclick="goBack(9)">⬅️ رجوع</button></div><h1>صفحة 9 📄</h1><input id="s9" placeholder="🔍 اكتب رقم 1-10" type="number" onkeydown="if(event.key=='Enter')jump(9)"><button class="searchBtn" onclick="jump(9)">روح 🚀</button><p id="err9"></p><div class="empty">صفحة 9 فارغة ✏️</div><button class="next" onclick="showPage(10)">التالي ➡️ صفحة 10</button></div>
+<div id="p10" class="page"><div class="top"><button class="home" onclick="goLogin()">🏠 Login</button><button class="back" onclick="goBack(10)">⬅️ رجوع</button></div><h1>صفحة 10 🎉</h1><input id="s10" placeholder="🔍 اكتب رقم 1-10" type="number" onkeydown="if(event.key=='Enter')jump(10)"><button class="searchBtn" onclick="jump(10)">روح 🚀</button><p id="err10"></p><div class="empty">صفحة 10 فارغة ✏️</div><button class="next" onclick="goLogin()">🏠 ارجع للـ Login</button></div>
+
+<script>
+function hideAll(){document.querySelectorAll(".page").forEach(p=>p.style.display="none")}
+function doLogin(){let v=document.getElementById("pass").value.trim().toLowerCase();if(v=="dood123"){hideAll();document.getElementById("p1").style.display="block"}else{document.getElementById("msg").style.color="red";document.getElementById("msg").textContent="Wrong password. اكتب dood123"}}
+function showPage(n){hideAll();document.getElementById("p"+n).style.display="block";window.scrollTo(0,0)}
+function goBack(n){if(n==1)goLogin();else showPage(n-1)}
+function goLogin(){hideAll();document.getElementById("login").style.display="block";document.getElementById("pass").value=""}
+function jump(c){let n=Number(document.getElementById("s"+c).value);let e=document.getElementById("err"+c);if(n>=1&&n<=10){e.textContent="";showPage(n)}else{e.style.color="red";e.textContent="اكتب رقم من 1 حتى 10 برك!"}}
+function saveInfo(){let n=document.getElementById("myName").value,ci=document.getElementById("myCity").value,h=document.getElementById("myHobby").value,f=document.getElementById("myFilm").value,d=document.getElementById("myDream").value;if(n)document.getElementById("showName").textContent=n+" ⚡";if(ci)document.getElementById("showCity").textContent=ci+" 📍";if(h)document.getElementById("showHobby").textContent=h;if(f)document.getElementById("showFilm").textContent=f;if(d)document.getElementById("showDream").textContent=d;document.getElementById("saved").style.color="#00ff88";document.getElementById("saved").textContent="تم الحفظ! ✓"}
+function showFile(input){
+  let file=input.files[0];if(!file)return;
+  let url=URL.createObjectURL(file);
+  let img=document.getElementById("previewImg"),vid=document.getElementById("previewVideo");
+  img.style.display="none";vid.style.display="none";
+  if(file.type.startsWith("image/")){img.src=url;img.style.display="block"}
+  else if(file.type.startsWith("video/")){vid.src=url;vid.style.display="block"}
+  document.getElementById("camMsg").textContent="واجدة! 🎉 شوف الفوق";
+  confetti();
+}
+function publish(){let text=document.getElementById("postText").value;let file=document.getElementById("fileInput").files[0];let feed=document.getElementById("feed");if(feed.querySelector("p"))feed.innerHTML="";let post=document.createElement("div");post.className="post";let html="<b>Abdelkader ⚡</b><p>"+(text||"منشور جديد!")+"</p>";if(file){let url=URL.createObjectURL(file);if(file.type.startsWith("image/"))html+='<img src="'+url+'">';else if(file.type.startsWith("video/"))html+='<video src="'+url+'" controls playsinline></video>';else html+='<p>📁 '+file.name+'</p>'}html+='<br><button onclick="this.textContent=\'❤️ عجبني!\'">🤍 Like</button>';post.innerHTML=html;feed.prepend(post);document.getElementById("pubMsg").style.color="#00ff88";document.getElementById("pubMsg").textContent="تم النشر! 🎉";confetti()}
+function shareFB(){let link=window.location.href;if(link.includes("localhost")||link.startsWith("file:")){alert("انشر رابط AppGeyser في فايسبوك، ماشي من داخل التطبيق!");return}window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(link),"_blank")}
+function confetti(){let c=["red","gold","#00ff88","#00ccff","#ff2e63","purple","orange"];for(let i=0;i<80;i++){let d=document.createElement("div");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=c[Math.floor(Math.random()*c.length)];d.style.animationDelay=(Math.random()*0.5)+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}}
+</script>
+</body>
+</html>
