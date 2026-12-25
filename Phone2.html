@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هاتفي - Abdelkader</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#111;display:flex;justify-content:center}
+.phone{width:390px;max-width:100%;min-height:100vh;background:linear-gradient(180deg,#6a11cb,#2575fc);color:#fff;padding:14px}
+.top{display:flex;justify-content:space-between;font-weight:bold}.time{font-size:42px;margin:22px 0 4px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:20px}
+.app{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:12px 3px;text-align:center;cursor:pointer}
+.app span{font-size:26px;display:block}.app b{font-size:11px}
+.screen{display:none;background:#fff;color:#111;border-radius:22px;padding:13px;min-height:540px;margin-top:12px}
+button{border:0;border-radius:12px;padding:12px;background:#2575fc;color:#fff;font-weight:bold;cursor:pointer;width:100%;margin-top:8px}
+.back{background:#eee;color:#111}input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-top:8px}
+video{width:100%;border-radius:16px;background:#000}img{width:100%;border-radius:12px;margin-top:8px}
+.chat{height:260px;overflow:auto;background:#e5ddd5;padding:10px;border-radius:12px}.msg{background:#fff;padding:8px 10px;border-radius:12px;margin:6px 0;max-width:85%}.me{background:#dcf8c6;margin-right:auto}
+.post{border:1px solid #ddd;border-radius:14px;padding:10px;margin-top:10px}
+.card{background:#111;color:#fff;border-radius:16px;padding:10px;margin-top:10px;text-align:center}
+iframe{width:100%;height:200px;border:0;border-radius:14px;margin-top:10px}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.calc button{background:#eee;color:#111}
+#calcOut{background:#111;color:#fff;padding:14px;border-radius:12px;text-align:left;font-size:24px;min-height:52px}
+.note{background:#fff3a3;padding:10px;border-radius:12px;margin-top:8px}.small{font-size:12px;opacity:.8}
+.story{display:inline-block;text-align:center;margin:5px}.story div{width:56px;height:56px;border-radius:50%;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);font-size:28px;line-height:56px}
+</style></head>
+<body>
+<div class="phone" id="phone">
+<div class="top"><span>Abdelkader 📱</span><span>📶 🔋 87%</span></div>
+<div id="home">
+<div class="time" id="clock">14:00</div><div>الجمعة 25 ديسمبر 2026 • Mascara</div>
+<div class="apps">
+<div class="app" onclick="openApp('wa')"><span>💚</span><b>واتساب</b></div>
+<div class="app" onclick="openApp('fb')"><span>📘</span><b>فيسبوك</b></div>
+<div class="app" onclick="openApp('yt')"><span>▶️</span><b>يوتيوب</b></div>
+<div class="app" onclick="openApp('tg')"><span>✈️</span><b>تيليغرام</b></div>
+<div class="app" onclick="openApp('tk')"><span>🎵</span><b>تيك توك</b></div>
+<div class="app" onclick="openApp('ig')"><span>📷</span><b>انستغرام</b></div>
+<div class="app" onclick="openApp('snap')"><span>👻</span><b>سناب</b></div>
+<div class="app" onclick="openApp('camera')"><span>📸</span><b>كاميرا</b></div>
+<div class="app" onclick="openApp('gallery')"><span>🖼️</span><b>المعرض</b></div>
+<div class="app" onclick="openApp('calc')"><span>🧮</span><b>حاسبة</b></div>
+<div class="app" onclick="openApp('notes')"><span>📝</span><b>ملاحظات</b></div>
+<div class="app" onclick="openApp('game')"><span>🎮</span><b>لعبة</b></div>
+<div class="app" onclick="openApp('settings')"><span>⚙️</span><b>إعدادات</b></div>
+<div class="app" onclick="shot()"><span>📸</span><b>سكرين</b></div>
+</div>
+<p class="small">هاتف Abdelkader • كل التطبيقات لداخل 🇩🇿🔥</p>
+</div>
+
+<div class="screen" id="wa"><h2>💚 واتساب</h2><p><b>أمي ❤️</b> • متصل الآن</p><div class="chat" id="chat"><div class="msg">واش راك يا وليدي؟ 😍</div></div><input id="waIn" placeholder="اكتب رسالة..."><button style="background:#25d366" onclick="sendWA()">إرسال ➤</button><button class="back" onclick="goHome()">رجوع</button></div>
+
+<div class="screen" id="fb"><h2>📘 فيسبوك</h2><textarea id="fbIn" placeholder="بماذا تفكر؟"></textarea><button style="background:#1877f2" onclick="postFB()">نشر</button><div id="fbFeed"><div class="post"><b>Abdelkader Beladam</b><p>📱 موقعي الجديد! جرب هاتفي 🔥</p><p>❤️ 128 • 💬 45</p></div></div><button class="back" onclick="goHome()">رجوع</button></div>
+
+<div class="screen" id="yt"><h2>▶️ يوتيوب</h2><input id="ytIn" placeholder="ابحث في يوتيوب..."><button style="background:red" onclick="searchYT()">بحث 🔍</button>
+<iframe src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ" allowfullscreen></iframe><p><b>فيلم كرتون قصير 🐰</b><br>1M مشاهدة</p>
+<iframe src="https://www.youtube-nocookie.com/embed/LXb3EKWsInQ" allowfullscreen></iframe><p><b>طبيعة جميلة 4K 🌿</b><br>500K مشاهدة</p>
+<button style="background:red" onclick="window.open('https://youtube.com')">يوتيوب الحقيقي ▶️</button><button class="back" onclick="goHome()">رجوع</button></div>
+
+<div class="screen" id="tg"><h2>✈️ تيليغرام</h2><p><b>قناة Abdelkader 🔥</b> • 1.2K مشترك</p><div class="chat" id="tgChat"><div class="msg">أهلا بيكم في قناتي! 🎉</div><div class="msg">درت هاتف داخل الموقع 📱</div></div><input id="tgIn" placeholder="اكتب رسالة..."><button style="background:#229ED9" onclick="sendTG()">إرسال ✈️</button><button class="back" onclick="goHome()">رجوع</button></div>
+
+<div class="screen" id="tk"><h2>🎵 تيك توك</h2>
+<div class="card"><p style="font-size:60px">🕺📱</p><p>هاتف داخل هاتف! 😱</p><p>❤️ 2.5K • 💬 300</p><button onclick="like(this)">❤️ أعجبني</button></div>
+<div class="card"><p style="font-size:60px">⚽🔥</p><p>أحسن هدف!</p><p>❤️ 10K • 💬 900</p><button onclick="like(this)">❤️ أعجبني</button></div>
+<button class="back" onclick="goHome()">رجوع</button></div>
+
+<div class="screen" id="ig"><h2>📷 انستغرام</h2>
+<div><span class="story"><div>😎</div><br>أنا</span><span class="story"><div>❤️</div><br>أمي</span><span class="story"><div>⚽</div><br>صديقي</span><span class="story"><div>🇩🇿</div><br>الجزائر</span></div>
+<div class="post"><b>abdelkader.beladam</b><p style="font-size:70px;text-align:center">📱🔥</p><p>هاتفي الجديد داخل الموقع!</p><p id="igLikes">❤️ 256 • 💬 40</p><button style="background:#ee2a7b" onclick="document.getElementById('igLikes').innerText='❤️ 257 • 💬 40'">❤️ أعجبني</button></div>
+<input id="igIn" placeholder="اكتب تعليق..."><button style="background:#ee2a7b" onclick="commentIG()">تعليق</button><div id="igComments"></div>
+<button style="background:#ee2a7b" onclick="window.open('https://instagram.com')">انستغرام الحقيقي 📷</button><button class="back" onclick="goHome()">رجوع</button></div>
+
+<div class="screen" id="snap"><h2>👻 سناب شات</h2><div class="card" style="background:#FFFC00;color:#111"><p style="font-size:70px">👻</p><p><b>Abdelkader</b></p><p>🔥 سلسلة 25 يوم!</p><p>نقاطي: 12,450 ⭐</p></div>
+<div class="post"><b>صديقي 😎</b><p>🔴 سناب جديد • قبل دقيقتين</p></div>
+<div class="post"><b>أختي 🌸</b><p>🟣 فيديو جديد • قبل ساعة</p></div>
+<button style="background:#FFFC00;color:#111" onclick="alert('تصورات سناب! 👻🔥')">📸 صور سناب</button>
+<button style="background:#111" onclick="window.open('https://snapchat.com')">سناب الحقيقي 👻</button><button class="back" onclick="goHome()">رجوع</button></div>
+
+<div class="screen" id="camera"><h2>📸 الكاميرا</h2><p id="camMsg">كليكي الزر لتحت، ومنبعد كليكي Allow / سماح</p><video id="vid" autoplay playsinline muted></video><button onclick="startCam()">▶️ شغل الكاميرا</button><button onclick="take()">📸 صور</button><canvas id="can" style="display:none"></canvas><button class="back" onclick="goHome()">رجوع</button></div>
+<div class="screen" id="gallery"><h2>🖼️ المعرض</h2><div id="pics">ما صورت حتى صورة بعد</div><button class="back" onclick="goHome()">رجوع</button></div>
+<div class="screen" id="calc"><h2>🧮 الحاسبة</h2><div id="calcOut">0</div><div class="calc" id="keys"></div><button class="back" onclick="goHome()">رجوع</button></div>
+<div class="screen" id="notes"><h2>📝 ملاحظاتي</h2><textarea id="noteText" placeholder="اكتب هنا..."></textarea><button onclick="saveNote()">حفظ</button><div id="noteList"></div><button class="back" onclick="goHome()">رجوع</button></div>
+<div class="screen" id="game"><h2>🎮 لعبة الرقم</h2><p>خمنت رقم بين 1 و 10!</p><input id="guess" type="number" placeholder="اكتب رقم"><button onclick="play()">جرب</button><p id="gameOut"></p><button class="back" onclick="goHome()">رجوع</button></div>
+<div class="screen" id="settings"><h2>⚙️ الإعدادات</h2><button onclick="setColor('#6a11cb,#2575fc')">أزرق 💙</button><button onclick="setColor('#11998e,#38ef7d')">أخضر 💚</button><button onclick="setColor('#fc4a1a,#f7b733')">برتقالي 🧡</button><button onclick="setColor('#232526,#414345')">أسود 🖤</button><button class="back" onclick="goHome()">رجوع</button></div>
+</div>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<script>
+let secret=Math.floor(Math.random()*10)+1;
+function clock(){let d=new Date();document.getElementById('clock').innerText=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}setInterval(clock,1000);clock();
+function openApp(id){document.getElementById('home').style.display='none';document.querySelectorAll('.screen').forEach(s=>s.style.display='none');document.getElementById(id).style.display='block';if(id=='gallery')showPics();if(id=='notes')showNotes();}
+function goHome(){document.querySelectorAll('.screen').forEach(s=>s.style.display='none');document.getElementById('home').style.display='block';let v=document.getElementById('vid');if(v.srcObject)v.srcObject.getTracks().forEach(t=>t.stop())}
+async function startCam(){try{let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});let v=document.getElementById('vid');v.srcObject=s;await v.play();document.getElementById('camMsg').innerText='الكاميرا تخدم! كليكي صور 📸'}catch(e){document.getElementById('camMsg').innerText='ما خدمتش: اسمح للكاميرا في إعدادات المتصفح 📸'}}
+function take(){let v=document.getElementById('vid');if(!v.videoWidth){alert('شغل الكاميرا الأول!');return}let c=document.getElementById('can');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);let img=c.toDataURL('image/jpeg',0.7);let a=JSON.parse(localStorage.getItem('pics')||'[]');a.unshift(img);localStorage.setItem('pics',JSON.stringify(a.slice(0,20)));alert('تصورت! روح للمعرض 📸')}
+function showPics(){let a=JSON.parse(localStorage.getItem('pics')||'[]');document.getElementById('pics').innerHTML=a.length?a.map(x=>'<img src="'+x+'">').join(''):'ما صورت حتى صورة بعد'}
+function sendWA(){let i=document.getElementById('waIn');if(!i.value)return;document.getElementById('chat').innerHTML+='<div class="msg me">'+i.value+'</div>';i.value='';setTimeout(()=>{document.getElementById('chat').innerHTML+='<div class="msg">صحيت! 😍</div>'},800)}
+function sendTG(){let i=document.getElementById('tgIn');if(!i.value)return;document.getElementById('tgChat').innerHTML+='<div class="msg me">'+i.value+'</div>';i.value=''}
+function postFB(){let t=document.getElementById('fbIn').value;if(!t)return;document.getElementById('fbFeed').innerHTML='<div class="post"><b>Abdelkader Beladam</b><p>'+t+'</p><p>❤️ 0</p></div>'+document.getElementById('fbFeed').innerHTML;document.getElementById('fbIn').value=''}
+function commentIG(){let t=document.getElementById('igIn').value;if(!t)return;document.getElementById('igComments').innerHTML+='<div class="post"><b>أنا</b> '+t+'</div>';document.getElementById('igIn').value=''}
+function searchYT(){let q=document.getElementById('ytIn').value;if(q)window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q))}
+function like(b){b.innerText='❤️ تم!';b.style.background='#fe2c55'}
+let expr='';let keys=['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+','C'];document.getElementById('keys').innerHTML=keys.map(k=>'<button onclick="press(\''+k+'\')">'+k+'</button>').join('');
+function press(k){if(k=='C')expr='';else if(k=='='){try{expr=String(eval(expr))}catch(e){expr='خطأ'}}else expr+=k;document.getElementById('calcOut').innerText=expr||'0'}
+function saveNote(){let t=document.getElementById('noteText').value;if(!t)return;let a=JSON.parse(localStorage.getItem('notes')||'[]');a.unshift(t);localStorage.setItem('notes',JSON.stringify(a));document.getElementById('noteText').value='';showNotes()}
+function showNotes(){let a=JSON.parse(localStorage.getItem('notes')||'[]');document.getElementById('noteList').innerHTML=a.map(n=>'<div class="note">'+n+'</div>').join('')}
+function play(){let g=Number(document.getElementById('guess').value);if(g==secret){document.getElementById('gameOut').innerText='صحيت! 🎉';secret=Math.floor(Math.random()*10)+1}else document.getElementById('gameOut').innerText=g>secret?'هبط شوية 👇':'اطلع شوية 👆'}
+function setColor(c){document.querySelector('.phone').style.background='linear-gradient(180deg,'+c+')'}
+function shot(){html2canvas(document.getElementById('phone')).then(c=>{let a=document.createElement('a');a.download='screenshot.png';a.href=c.toDataURL();a.click()})}
+showNotes();
+</script></body></html>
